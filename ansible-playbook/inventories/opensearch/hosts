@@ -1,0 +1,25 @@
+os1 ansible_host=192.168.3.11  ansible_user=root ip=192.168.3.11 roles=data,master
+os2 ansible_host=192.168.3.12  ansible_user=root ip=192.168.3.12 roles=data,master
+os3 ansible_host=192.168.3.13  ansible_user=root ip=192.168.3.13 roles=data,master,ingest
+os4 ansible_host=192.168.3.14  ansible_user=root ip=192.168.3.14 roles=data,master,ingest
+os5 ansible_host=192.168.3.15  ansible_user=root ip=192.168.3.15 roles=master
+
+dashboards1 ansible_host=192.168.3.10  ansible_user=root ip=192.168.3.10
+
+
+# List all the nodes in the os cluster
+[os-cluster]
+os1
+os2
+os3
+os4
+os5
+
+# List all the Master eligible nodes under this group
+[master]
+os1
+os2
+os3
+
+[dashboards]
+dashboards1
